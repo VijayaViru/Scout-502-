@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout 502 - Complete Assessment (15 Questions)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0118;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at top left, rgba(74, 26, 92, 0.4), transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(30, 58, 138, 0.3), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #06b6d4, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .progress-bar {
+            background: rgba(248, 250, 252, 0.1);
+            height: 8px;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #06b6d4, #fbbf24);
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            color: rgba(248, 250, 252, 0.6);
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: rgba(248, 250, 252, 0.03);
+            border: 2px solid rgba(248, 250, 252, 0.1);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .question-number {
+            color: #fbbf24;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dimension-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(6, 182, 212, 0.1);
+            color: #06b6d4;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .scenario {
+            background: rgba(6, 182, 212, 0.05);
+            border-left: 3px solid #06b6d4;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        
+        .option {
+            background: rgba(248, 250, 252, 0.03);
+            border: 2px solid rgba(248, 250, 252, 0.1);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background: rgba(248, 250, 252, 0.08);
+            border-color: rgba(6, 182, 212, 0.5);
+            transform: translateX(4px);
+        }
+        
+        .option.selected {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: #06b6d4;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            background: rgba(248, 250, 252, 0.03);
+            border: 2px solid rgba(248, 250, 252, 0.1);
+            border-radius: 0.75rem;
+            color: #f8fafc;
+            font-family: inherit;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #06b6d4;
+            background: rgba(248, 250, 252, 0.05);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        button {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary {
+            background: rgba(248, 250, 252, 0.1);
+            color: #f8fafc;
+            border: 2px solid rgba(248, 250, 252, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #fbbf24);
+            color: #0a0118;
+            font-weight: 700;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .hidden { display: none; }
+        
+        /* Results Styles */
+        .results { text-align: center; }
+        .score-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .score-card {
+            background: rgba(248, 250, 252, 0.03);
+            border: 2px solid rgba(248, 250, 252, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+        .score-value {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+            margin: 1rem 0;
+        }
+        .score-value.curl { color: #06b6d4; }
+        .score-value.div { color: #fbbf24; }
+        .quadrant {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(251, 191, 36, 0.1));
+            border: 2px solid #06b6d4;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 2rem 0;
+        }
+        .quadrant-emoji { font-size: 4rem; }
+        .quadrant-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            background: linear-gradient(135deg, #06b6d4, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .score-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">∇ SCOUT 502</div>
+            <p>Complete 15-Question Assessment</p>
+        </header>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress" style="width: 0%"></div>
+        </div>
+        <div class="progress-text" id="progress-text">Question 1 of 15 • 0% Complete</div>
+        
+        <div id="questions-container"></div>
+        
+        <div class="nav-buttons">
+            <button class="btn-secondary hidden" id="prev-btn">← Previous</button>
+            <button class="btn-primary" id="next-btn" disabled>Next →</button>
+            <button class="btn-primary hidden" id="submit-btn">Submit Assessment →</button>
+        </div>
+        
+        <div id="results-container" class="hidden"></div>
+    </div>
+    
+    <script>
+const QUESTIONS = [
+  {
+    "id": 1,
+    "type": "multiple_choice",
+    "dimension": "curl",
+    "subdimension": "sunk_cost_detachment",
+    "scenario": "You've spent \u20b950 lakhs and 18 months building a B2B SaaS product. After 50 sales calls, you realize enterprises want a completely different feature set that would require rebuilding from scratch. Your current MVP has 3 paying customers (\u20b92L MRR total).",
+    "question": "What do you do?",
+    "options": [
+      {
+        "text": "Rebuild from scratch based on enterprise feedback, even if it means losing current customers",
+        "score": 30,
+        "explanation": "High sunk cost detachment - can let go of past investment"
+      },
+      {
+        "text": "Pivot the product incrementally to add enterprise features while keeping current customers",
+        "score": 20,
+        "explanation": "Medium detachment - compromise between old and new"
+      },
+      {
+        "text": "Double down on finding more customers like your current 3, avoid rebuilding",
+        "score": 10,
+        "explanation": "Medium-low detachment - optimizing current path"
+      },
+      {
+        "text": "Keep the current product and try to convince enterprises they're wrong about what they need",
+        "score": 0,
+        "explanation": "Low detachment - defending sunk cost investment"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "type": "multiple_choice",
+    "dimension": "divergence",
+    "subdimension": "pattern_recognition",
+    "scenario": "You notice three unrelated observations: (1) Remote work is making tier-2 Indian cities attractive, (2) Young professionals hate traditional furniture shopping, (3) Co-living spaces are growing but furniture remains a pain point.",
+    "question": "What opportunity do you see?",
+    "options": [
+      {
+        "text": "Furniture rental subscription for co-living spaces in tier-2 cities - new category combining all three trends",
+        "score": 30,
+        "explanation": "High pattern recognition - connecting disparate dots into new category"
+      },
+      {
+        "text": "Online furniture marketplace for tier-2 cities - solving one observed problem",
+        "score": 15,
+        "explanation": "Medium pattern recognition - addressing single trend"
+      },
+      {
+        "text": "Better co-living space with nicer furniture - improving existing category",
+        "score": 8,
+        "explanation": "Low pattern recognition - incremental improvement"
+      },
+      {
+        "text": "I don't see a clear opportunity here, these observations seem unrelated",
+        "score": 0,
+        "explanation": "No pattern recognition - can't connect dots"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "type": "multiple_choice",
+    "dimension": "curl",
+    "subdimension": "evidence_over_ego",
+    "scenario": "Your startup's core hypothesis was 'Indian SMEs will pay \u20b910,000/month for accounting software.' After 6 months and 200 demos, conversion rate is 2% and average deal size is \u20b92,000/month. Your co-founder (and family) keeps telling you to 'just keep trying, the market will come around.'",
+    "question": "How do you respond internally?",
+    "options": [
+      {
+        "text": "The data is clear - our hypothesis was wrong. We need to either pivot to a different customer or different pricing model immediately.",
+        "score": 30,
+        "explanation": "High evidence priority - data over opinions"
+      },
+      {
+        "text": "The data isn't great, but 6 months isn't enough. Let's try for 3 more months with better sales tactics.",
+        "score": 15,
+        "explanation": "Medium evidence priority - some data acceptance but delayed action"
+      },
+      {
+        "text": "The market always takes time to mature. Our hypothesis is sound, we just need to find the right messaging.",
+        "score": 5,
+        "explanation": "Low evidence priority - defending hypothesis against data"
+      },
+      {
+        "text": "Everyone who rejected us simply doesn't understand the value yet. We need to educate the market.",
+        "score": 0,
+        "explanation": "Ego over evidence - market is wrong, we're right"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "type": "multiple_choice",
+    "dimension": "divergence",
+    "subdimension": "contrarian_thinking",
+    "scenario": "In 2024, everyone is building AI wrappers around ChatGPT/Claude. 500+ Indian startups have launched 'AI for X' products. Investors are excited about AI. Your developer friend suggests you build an 'AI for hiring' tool.",
+    "question": "What's your instinct?",
+    "options": [
+      {
+        "text": "Avoid AI entirely - the wave is too crowded. Look for the opposite direction: what problems does AI create that need human solutions?",
+        "score": 30,
+        "explanation": "High contrarian - actively seeking opposite of consensus"
+      },
+      {
+        "text": "Build AI tool but in an unsexy vertical everyone is ignoring (like agriculture or manufacturing)",
+        "score": 20,
+        "explanation": "Medium contrarian - following trend but unconventional angle"
+      },
+      {
+        "text": "Build AI hiring tool but make it 10x better than competitors with unique features",
+        "score": 10,
+        "explanation": "Low contrarian - following consensus, competing on execution"
+      },
+      {
+        "text": "AI is clearly the future, hiring is a huge market, this is obviously the right move",
+        "score": 0,
+        "explanation": "No contrarian thinking - pure consensus following"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "type": "multiple_choice",
+    "dimension": "curl",
+    "subdimension": "self_awareness",
+    "scenario": "Your last three hires quit within 6 months. In exit interviews, two mentioned 'unclear communication' and 'constantly changing priorities.' Your co-founder hints you might be the problem. You believe you're just being agile and adapting to market feedback.",
+    "question": "What's most likely true?",
+    "options": [
+      {
+        "text": "I probably do change direction too frequently without explaining context. I need to work on communication and giving people stability.",
+        "score": 20,
+        "explanation": "High self-awareness - can see own blind spot"
+      },
+      {
+        "text": "Maybe I'm not great at communication. I should ask the team for specific feedback on how I can improve.",
+        "score": 15,
+        "explanation": "Medium-high self-awareness - recognizing gap, seeking input"
+      },
+      {
+        "text": "These employees probably weren't startup material. Startups require constant pivoting - that's normal.",
+        "score": 5,
+        "explanation": "Low self-awareness - externalizing blame"
+      },
+      {
+        "text": "My co-founder and these employees don't understand what it takes to build a startup. I'm doing what's necessary.",
+        "score": 0,
+        "explanation": "No self-awareness - everyone else is wrong"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "type": "multiple_choice",
+    "dimension": "divergence",
+    "subdimension": "category_thinking",
+    "scenario": "You're building a food delivery app. Competitors are Zomato and Swiggy. Your advisor suggests: 'Focus on faster delivery' or 'Focus on better restaurant selection' or 'Focus on lower prices.'",
+    "question": "How do you think about this?",
+    "options": [
+      {
+        "text": "All those are features, not categories. I should find a different job-to-be-done entirely - maybe 'social dining experiences' or 'meal planning + delivery.'",
+        "score": 25,
+        "explanation": "High category thinking - rejecting feature competition for new category"
+      },
+      {
+        "text": "I should focus on a completely different customer segment that Zomato/Swiggy ignore, like corporate lunch programs or hospitals.",
+        "score": 18,
+        "explanation": "Medium-high category thinking - different segment, still same category"
+      },
+      {
+        "text": "Faster delivery is the most defensible - I'll focus on becoming the '10-minute food delivery' player.",
+        "score": 10,
+        "explanation": "Low category thinking - competing on single feature"
+      },
+      {
+        "text": "I'll do all three - faster, better selection, AND lower prices. That's how you win.",
+        "score": 0,
+        "explanation": "No category thinking - just trying to be 'better' at everything"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "type": "multiple_choice",
+    "dimension": "curl",
+    "subdimension": "decision_speed",
+    "scenario": "Your top engineer (30% of technical capacity) gets an offer from Google at 2x salary. You can't match it. She's willing to stay if you promote her to CTO, but your co-founder thinks she's not ready. You have 48 hours to decide before she accepts Google's offer.",
+    "question": "What's your process?",
+    "options": [
+      {
+        "text": "Make the call today - either promote her or let her go and start hiring immediately. Can't afford to delay.",
+        "score": 20,
+        "explanation": "High decision speed - act immediately on time-sensitive decision"
+      },
+      {
+        "text": "Take the full 48 hours. Talk to the team, assess her skills objectively, then decide.",
+        "score": 15,
+        "explanation": "Medium-high decision speed - use available time but decide within deadline"
+      },
+      {
+        "text": "Ask her for an extension to think about it over the weekend. This is too important to rush.",
+        "score": 8,
+        "explanation": "Low decision speed - seeking to extend deadline"
+      },
+      {
+        "text": "Tell her we need at least a week to evaluate this properly and discuss with advisors.",
+        "score": 0,
+        "explanation": "Very low decision speed - missing time-sensitive window"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "type": "text",
+    "dimension": "divergence",
+    "subdimension": "timing_sense",
+    "question": "The Indian government announces a new policy on January 15, 2026: All companies with 50+ employees must use government-approved payroll software starting July 2026. You're a founder who just heard this news. Describe your immediate thought process: What opportunity do you see? What's your timing analysis? (3-5 sentences)",
+    "scoring_rubric": {
+      "high_score_15_20": [
+        "Recognizes 6-month window is tight for new software",
+        "Identifies that existing players will struggle to get approval fast",
+        "Sees opportunity in being the FIRST approved solution (speed advantage)",
+        "Considers building now to be ready when approval process opens",
+        "Shows urgency about market timing - 'first mover wins here'"
+      ],
+      "medium_score_8_14": [
+        "Sees market opportunity in mandate",
+        "Mentions building payroll software",
+        "Lacks specific timing analysis",
+        "Doesn't identify the time-pressure advantage"
+      ],
+      "low_score_0_7": [
+        "Generic response about building payroll software",
+        "No timing analysis at all",
+        "Mentions waiting to see how market develops",
+        "Doesn't grasp the time-sensitive nature"
+      ]
+    },
+    "max_score": 20
+  },
+  {
+    "id": 9,
+    "type": "multiple_choice",
+    "dimension": "curl",
+    "subdimension": "sunk_cost_detachment",
+    "scenario": "You've been building a consumer social app for 2 years. You have 100,000 users but zero revenue and no clear monetization path. Your team of 8 is burning \u20b940 lakhs/month. You just met an enterprise customer willing to pay \u20b950 lakhs/year for a B2B version, but it would require pivoting away from the consumer app entirely.",
+    "question": "What factors matter MOST in your decision?",
+    "options": [
+      {
+        "text": "The math: \u20b950L/year revenue vs \u20b94.8Cr/year burn rate. If B2B path is viable, pivot immediately regardless of sunk cost.",
+        "score": 30,
+        "explanation": "Perfect sunk cost detachment - pure forward-looking analysis"
+      },
+      {
+        "text": "Can we do both? Maybe keep a small team on consumer while pursuing B2B to not lose the 2 years of work.",
+        "score": 12,
+        "explanation": "Moderate detachment - trying to preserve sunk cost"
+      },
+      {
+        "text": "We've built something special with 100K users. Let's give consumer one more quarter before considering B2B.",
+        "score": 5,
+        "explanation": "Low detachment - sunk cost bias evident"
+      },
+      {
+        "text": "We started as a consumer company. Pivoting to B2B would mean admitting failure. Let's find consumer monetization.",
+        "score": 0,
+        "explanation": "No detachment - identity and ego tied to sunk cost"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "type": "text",
+    "dimension": "divergence",
+    "subdimension": "pattern_recognition",
+    "question": "Look at these three seemingly unrelated Indian startups from 2023-2024: (1) Zepto (10-min grocery delivery), (2) Beatoven.ai (AI music generation), (3) Pepper Content (content creation platform). What common pattern or shift do you see across these that could predict the NEXT big opportunity? (4-6 sentences)",
+    "scoring_rubric": {
+      "high_score_20_30": [
+        "Identifies the meta-pattern: 'Speed + AI + Creator Economy = instant creation/delivery'",
+        "Sees the shift: 'Waiting is dying' across categories (content, delivery, creation)",
+        "Predicts next opportunity: Apply instant gratification to new category (education, healthcare, etc.)",
+        "Shows cross-domain thinking - connects disparate industries",
+        "Demonstrates true pattern recognition, not surface observation"
+      ],
+      "medium_score_10_19": [
+        "Notices one pattern (e.g., 'all use technology to speed things up')",
+        "Surface-level observation",
+        "Doesn't predict next opportunity",
+        "Lacks cross-domain synthesis"
+      ],
+      "low_score_0_9": [
+        "Just describes what each company does",
+        "No pattern recognition",
+        "No synthesis across examples",
+        "Can't extrapolate to future opportunity"
+      ]
+    },
+    "max_score": 30
+  },
+  {
+    "id": 11,
+    "type": "multiple_choice",
+    "dimension": "curl",
+    "subdimension": "evidence_over_ego",
+    "scenario": "You publicly announced (on Twitter/LinkedIn) that your startup will reach \u20b910 crore ARR by December 2025. It's now October 2025, you're at \u20b92 crore ARR, and growth has stalled. Investors and your network are watching. Reaching \u20b910Cr would require unrealistic deals. What do you do?",
+    "question": "Choose your response:",
+    "options": [
+      {
+        "text": "Post publicly: 'We're at \u20b92Cr ARR. Our \u20b910Cr goal was too aggressive. Here's what we learned and our revised realistic target.' Take the ego hit.",
+        "score": 30,
+        "explanation": "Maximum evidence over ego - public accountability, reality-based"
+      },
+      {
+        "text": "Quietly stop talking about the \u20b910Cr goal. Focus on building. Address it if someone asks directly.",
+        "score": 18,
+        "explanation": "Medium-high evidence priority - accepting reality but avoiding public admission"
+      },
+      {
+        "text": "Push hard for \u20b910Cr even if it means bad deals or unsustainable discounts. We announced it, we have to deliver.",
+        "score": 8,
+        "explanation": "Low evidence priority - ego and reputation over reality"
+      },
+      {
+        "text": "The goal is still achievable. If we don't hit it, it's because of market conditions / timing / external factors, not our strategy.",
+        "score": 0,
+        "explanation": "Ego over evidence - cannot accept being wrong, externalizing"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "type": "multiple_choice",
+    "dimension": "divergence",
+    "subdimension": "contrarian_thinking",
+    "scenario": "Everyone says 'AI will replace human jobs.' Investors want AI startups. Every founder is building AI products. The narrative is: 'AI is the future, adapt or die.'",
+    "question": "What's the contrarian bet you'd consider?",
+    "options": [
+      {
+        "text": "Build for the 'human premium' - services/products where AI makes human expertise MORE valuable, not less. (Like how cameras made great photographers more valuable)",
+        "score": 30,
+        "explanation": "Deep contrarian - finding the opposite truth in the consensus"
+      },
+      {
+        "text": "Build AI tools specifically for jobs that AI will struggle with (creative, emotional, physical) rather than obvious white-collar work",
+        "score": 20,
+        "explanation": "Medium contrarian - going against obvious targets"
+      },
+      {
+        "text": "Build AI products but focus on Indian languages/contexts where GPT-4 is weaker",
+        "score": 10,
+        "explanation": "Low contrarian - still following AI trend, just different angle"
+      },
+      {
+        "text": "AI is clearly the future. Building non-AI products in 2024 would be stupid. I'd build AI tools for the most obvious use cases.",
+        "score": 0,
+        "explanation": "No contrarian thinking - pure consensus"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "type": "text",
+    "dimension": "curl",
+    "subdimension": "self_awareness",
+    "question": "Think about the last time you were certain you were right about a startup decision, but later realized you were completely wrong. Describe: (1) What was the decision? (2) Why were you wrong? (3) What blind spot did this reveal about how you think? (5-7 sentences)",
+    "scoring_rubric": {
+      "high_score_15_20": [
+        "Gives specific, detailed example (not generic)",
+        "Takes full responsibility ('I was wrong because...')",
+        "Identifies a genuine blind spot about their thinking ('I realize I always...')",
+        "Shows growth/learning from the experience",
+        "Demonstrates deep self-reflection",
+        "No defensiveness or blame-shifting"
+      ],
+      "medium_score_7_14": [
+        "Gives example but less specific",
+        "Some responsibility but also external factors mentioned",
+        "Surface-level insight about blind spot",
+        "Some self-awareness but incomplete"
+      ],
+      "low_score_0_6": [
+        "Generic example or says 'I haven't been wrong'",
+        "Blames external factors primarily",
+        "No real blind spot identified",
+        "Defensive tone",
+        "Minimal self-reflection"
+      ]
+    },
+    "max_score": 20
+  },
+  {
+    "id": 14,
+    "type": "multiple_choice",
+    "dimension": "divergence",
+    "subdimension": "category_thinking",
+    "scenario": "You're pitching investors and they keep asking: 'Who are your competitors?' You're building something genuinely new - a platform for 'async work collaboration for distributed teams with built-in AI coaching' - but investors keep comparing you to Slack or Notion.",
+    "question": "How do you respond?",
+    "options": [
+      {
+        "text": "'We're not competing with Slack or Notion. They're synchronous chat and docs. We're creating a new category: AI-coached async collaboration. Different job-to-be-done entirely.'",
+        "score": 25,
+        "explanation": "Pure category thinking - clearly defining new category vs existing ones"
+      },
+      {
+        "text": "'We're like Notion for distributed teams, but with AI coaching built in. Think Notion + Loom + coaching AI.'",
+        "score": 12,
+        "explanation": "Medium category thinking - positioning as combination of existing categories"
+      },
+      {
+        "text": "'We compete with Slack on collaboration and Notion on documentation, but we're better because of AI coaching.'",
+        "score": 5,
+        "explanation": "Low category thinking - accepting competitor's category, claiming to be 'better'"
+      },
+      {
+        "text": "'You're right, we should position as a Slack alternative with better async features. That's easier for investors to understand.'",
+        "score": 0,
+        "explanation": "No category thinking - abandoning unique positioning for familiarity"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "type": "multiple_choice",
+    "dimension": "curl",
+    "subdimension": "decision_speed",
+    "scenario": "Your co-founder wants to pivot the company. You disagree. You've been debating for 3 weeks. The team is confused and productivity has dropped 40%. Runway is 8 months. Neither of you is budging.",
+    "question": "What's the BEST path forward?",
+    "options": [
+      {
+        "text": "Set a hard deadline: 'We'll each present our case to advisors by Friday. Whatever they recommend, we execute Monday. No more debate.'",
+        "score": 20,
+        "explanation": "High decision speed - forcing resolution with external input and hard deadline"
+      },
+      {
+        "text": "Run a 2-week experiment testing both approaches with small subset of customers, then decide based on data.",
+        "score": 18,
+        "explanation": "High decision speed - rapid testing to gather evidence, then decide"
+      },
+      {
+        "text": "Keep discussing until we reach consensus. It's too important to rush. We need alignment.",
+        "score": 5,
+        "explanation": "Low decision speed - no deadline, seeking perfect agreement"
+      },
+      {
+        "text": "Bring in a mediator or consultant to help us think through this properly. Could take 4-6 weeks but worth it.",
+        "score": 0,
+        "explanation": "Very low decision speed - extending indecision, slow external process"
+      }
+    ]
+  }
+];
+
+// Shuffle array function
+function shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
+
+// Randomize questions while keeping track of original indices
+const ORIGINAL_QUESTIONS = QUESTIONS;
+const shuffledQuestions = shuffleArray(QUESTIONS.map((q, idx) => ({...q, originalIndex: idx})));
+const QUESTIONS_SHUFFLED = shuffledQuestions;
+
+let currentQ = 0;
+let responses = [];
+
+function renderQuestion() {
+    const q = QUESTIONS_SHUFFLED[currentQ];
+    const container = document.getElementById('questions-container');
+    
+    let html = '<div class="card">';
+    html += `<div class="question-number">Question ${currentQ + 1} of ${QUESTIONS.length}</div>`;
+    html += `<div class="dimension-tag">${q.dimension === 'curl' ? '∇×F CURL' : '∇·F DIVERGENCE'}</div>`;
+    
+    if (q.scenario) {
+        html += `<div class="scenario">${q.scenario}</div>`;
+    }
+    
+    html += `<div class="question-text">${q.question}</div>`;
+    
+    if (q.type === 'multiple_choice') {
+        q.options.forEach((opt, i) => {
+            const selected = responses[currentQ] === i ? 'selected' : '';
+            html += `<div class="option ${selected}" onclick="selectOption(${i})">${opt.text}</div>`;
+        });
+    } else {
+        const value = responses[currentQ] || '';
+        html += `<textarea id="text-input" placeholder="Type your response here (3-7 sentences)...">${value}</textarea>`;
+    }
+    
+    html += '</div>';
+    container.innerHTML = html;
+    
+    updateButtons();
+    updateProgress();
+}
+
+function selectOption(index) {
+    responses[currentQ] = index;
+    renderQuestion();
+}
+
+function updateButtons() {
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    
+    prevBtn.classList.toggle('hidden', currentQ === 0);
+    
+    const q = QUESTIONS_SHUFFLED[currentQ];
+    let answered = false;
+    
+    if (q.type === 'multiple_choice') {
+        answered = responses[currentQ] !== undefined;
+    } else {
+        const input = document.getElementById('text-input');
+        if (input) {
+            input.oninput = () => {
+                responses[currentQ] = input.value;
+                updateButtons();
+            };
+            answered = responses[currentQ] && responses[currentQ].length > 20;
+        }
+    }
+    
+    nextBtn.disabled = !answered;
+    
+    if (currentQ === QUESTIONS_SHUFFLED.length - 1) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+        submitBtn.disabled = !answered;
+    } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+    }
+}
+
+function updateProgress() {
+    const progress = Math.round((responses.filter(r => r !== undefined && r !== '').length / QUESTIONS_SHUFFLED.length) * 100);
+    document.getElementById('progress').style.width = progress + '%';
+    document.getElementById('progress-text').textContent = `Question ${currentQ + 1} of ${QUESTIONS_SHUFFLED.length} • ${progress}% Complete`;
+}
+
+document.getElementById('prev-btn').onclick = () => {
+    if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+};
+
+document.getElementById('next-btn').onclick = () => {
+    if (currentQ < QUESTIONS_SHUFFLED.length - 1) {
+        currentQ++;
+        renderQuestion();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+};
+
+document.getElementById('submit-btn').onclick = () => {
+    calculateResults();
+};
+
+function calculateResults() {
+    let curlScore = 0, curlMax = 0;
+    let divScore = 0, divMax = 0;
+    
+    QUESTIONS_SHUFFLED.forEach((q, i) => {
+        if (q.type === 'multiple_choice') {
+            const selectedIndex = responses[i];
+            const score = q.options[selectedIndex].score;
+            const maxScore = Math.max(...q.options.map(o => o.score));
+            
+            if (q.dimension === 'curl') {
+                curlScore += score;
+                curlMax += maxScore;
+            } else {
+                divScore += score;
+                divMax += maxScore;
+            }
+        } else {
+            // Text questions - assign average score
+            const avgScore = q.max_score * 0.6;
+            if (q.dimension === 'curl') {
+                curlScore += avgScore;
+                curlMax += q.max_score;
+            } else {
+                divScore += avgScore;
+                divMax += q.max_score;
+            }
+        }
+    });
+    
+    const curlFinal = Math.round((curlScore / curlMax) * 100);
+    const divFinal = Math.round((divScore / divMax) * 100);
+    
+    showResults(curlFinal, divFinal);
+}
+
+function showResults(curl, div) {
+    // Store results in localStorage for admin access
+    const submissionId = 'SCT-' + Date.now().toString(36).toUpperCase();
+    const submission = {
+        id: submissionId,
+        timestamp: new Date().toISOString(),
+        responses: responses,
+        scores: { curl, div },
+        // Store for admin but don't show to student
+    };
+    
+    // Save to localStorage
+    const allSubmissions = JSON.parse(localStorage.getItem('scout502_submissions') || '[]');
+    allSubmissions.push(submission);
+    localStorage.setItem('scout502_submissions', JSON.stringify(allSubmissions));
+    
+    // Hide assessment
+    document.getElementById('questions-container').classList.add('hidden');
+    document.querySelector('.nav-buttons').classList.add('hidden');
+    document.querySelector('.progress-bar').classList.add('hidden');
+    document.getElementById('progress-text').classList.add('hidden');
+    
+    // Show thank you message (NO SCORES!)
+    const html = `
+        <div class="results">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+            <h1 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Assessment Complete!</h1>
+            
+            <div class="card" style="text-align: left; max-width: 600px; margin: 2rem auto;">
+                <p style="font-size: 1.125rem; margin-bottom: 1.5rem; line-height: 1.8;">
+                    Thank you for completing the Scout 502 assessment.
+                </p>
+                
+                <p style="margin-bottom: 1.5rem; line-height: 1.8;">
+                    Your responses have been recorded and are being analyzed by our team.
+                </p>
+                
+                <div style="background: rgba(6, 182, 212, 0.1); border-left: 3px solid #06b6d4; padding: 1.5rem; border-radius: 0.5rem; margin: 2rem 0;">
+                    <p style="font-weight: 600; margin-bottom: 0.5rem;">📧 Your complete assessment report will be sent to your email within 24 hours</p>
+                    <p style="font-size: 0.95rem; color: rgba(248, 250, 252, 0.8);">
+                        You'll receive a detailed analysis including:
+                    </p>
+                    <ul style="margin-top: 1rem; margin-left: 1.5rem; line-height: 2;">
+                        <li>Your Adaptability Score - How fast you pivot when facing challenges</li>
+                        <li>Your Innovation Score - Your ability to spot and create new opportunities</li>
+                        <li>Overall Founder Profile</li>
+                        <li>Strengths & Development Areas</li>
+                        <li>Personalized Recommendations</li>
+                    </ul>
+                </div>
+                
+                <p style="text-align: center; margin-top: 2rem; font-size: 0.875rem; color: rgba(248, 250, 252, 0.6);">
+                    <strong>Submission ID:</strong> ${submissionId}<br>
+                    Questions? Contact <a href="mailto:team@scout502.com" style="color: #06b6d4;">team@scout502.com</a>
+                </p>
+            </div>
+            
+            <p style="margin-top: 3rem; font-size: 0.875rem; color: rgba(248, 250, 252, 0.5);">
+                Scout 502 • The Nabla Engine
+            </p>
+        </div>
+    `;
+    
+    document.getElementById('results-container').innerHTML = html;
+    document.getElementById('results-container').classList.remove('hidden');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Start
+renderQuestion();
+    </script>
+</body>
+</html>

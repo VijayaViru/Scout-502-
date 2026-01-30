@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Review Submissions | Scout 502</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0118;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(248, 250, 252, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #06b6d4, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .admin-badge {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            color: #fbbf24;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(248, 250, 252, 0.03);
+            border: 1px solid rgba(248, 250, 252, 0.1);
+            padding: 1.5rem;
+            border-radius: 1rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #06b6d4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: rgba(248, 250, 252, 0.6);
+            text-transform: uppercase;
+        }
+        
+        .submission-card {
+            background: rgba(248, 250, 252, 0.03);
+            border: 2px solid rgba(248, 250, 252, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .submission-id {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #06b6d4;
+        }
+        
+        .timestamp {
+            color: rgba(248, 250, 252, 0.6);
+            font-size: 0.875rem;
+        }
+        
+        .scores-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .score-box {
+            background: rgba(248, 250, 252, 0.05);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        
+        .score-label {
+            font-size: 0.75rem;
+            color: rgba(248, 250, 252, 0.6);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .score-value {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        
+        .score-value.curl { color: #06b6d4; }
+        .score-value.div { color: #fbbf24; }
+        
+        .quadrant-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .quadrant-badge.unicorn {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .quadrant-badge.crasher {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .quadrant-badge.lifestyle {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+        
+        .quadrant-badge.failure {
+            background: rgba(100, 116, 139, 0.2);
+            color: #94a3b8;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #fbbf24);
+            color: #0a0118;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(248, 250, 252, 0.1);
+            color: #f8fafc;
+            border: 1px solid rgba(248, 250, 252, 0.2);
+        }
+        
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: rgba(248, 250, 252, 0.6);
+        }
+        
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sent-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">∇ SCOUT 502</div>
+            <div class="admin-badge">🔐 ADMIN REVIEW</div>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-count">0</div>
+                <div class="stat-label">Total Submissions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pending-count">0</div>
+                <div class="stat-label">Pending Review</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sent-count">0</div>
+                <div class="stat-label">Results Sent</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="unicorn-count">0</div>
+                <div class="stat-label">🦄 Unicorn Potential</div>
+            </div>
+        </div>
+        
+        <div id="submissions-container"></div>
+    </div>
+    
+    <script>
+        function loadSubmissions() {
+            const submissions = JSON.parse(localStorage.getItem('scout502_submissions') || '[]');
+            
+            if (submissions.length === 0) {
+                document.getElementById('submissions-container').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No submissions yet</h3>
+                        <p>Assessment submissions will appear here after students complete the test.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Update stats
+            document.getElementById('total-count').textContent = submissions.length;
+            
+            const pending = submissions.filter(s => !s.resultsSent).length;
+            const sent = submissions.filter(s => s.resultsSent).length;
+            
+            document.getElementById('pending-count').textContent = pending;
+            document.getElementById('sent-count').textContent = sent;
+            
+            // Count unicorns
+            const unicorns = submissions.filter(s => {
+                const curl = s.scores.curl;
+                const div = s.scores.div;
+                return curl >= 70 && div >= 70;
+            }).length;
+            document.getElementById('unicorn-count').textContent = unicorns;
+            
+            // Render submissions (newest first)
+            const container = document.getElementById('submissions-container');
+            container.innerHTML = '';
+            
+            submissions.reverse().forEach((sub, index) => {
+                const card = createSubmissionCard(sub, submissions.length - 1 - index);
+                container.appendChild(card);
+            });
+        }
+        
+        function createSubmissionCard(submission, originalIndex) {
+            const { id, timestamp, scores, resultsSent } = submission;
+            const { curl, div } = scores;
+            
+            const curlCat = curl >= 70 ? 'HIGH' : curl >= 40 ? 'MEDIUM' : 'LOW';
+            const divCat = div >= 70 ? 'HIGH' : div >= 40 ? 'MEDIUM' : 'LOW';
+            
+            let quadrant = {};
+            let quadrantClass = '';
+            
+            if (curlCat === 'HIGH' && divCat === 'HIGH') {
+                quadrant = {emoji: '🦄', name: 'UNICORN POTENTIAL', rec: '✅✅ STRONG INVEST'};
+                quadrantClass = 'unicorn';
+            } else if (curlCat === 'LOW' && divCat === 'HIGH') {
+                quadrant = {emoji: '💥', name: 'VISIONARY CRASHER', rec: '❌ PASS'};
+                quadrantClass = 'crasher';
+            } else if (curlCat === 'HIGH' && divCat === 'LOW') {
+                quadrant = {emoji: '😊', name: 'LIFESTYLE BUSINESS', rec: '❌ PASS'};
+                quadrantClass = 'lifestyle';
+            } else {
+                quadrant = {emoji: '☠️', name: 'FAST FAILURE', rec: '❌❌ HARD PASS'};
+                quadrantClass = 'failure';
+            }
+            
+            const date = new Date(timestamp);
+            const formattedDate = date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            const card = document.createElement('div');
+            card.className = 'submission-card';
+            card.innerHTML = `
+                <div class="submission-header">
+                    <div>
+                        <div class="submission-id">${id}</div>
+                        <div class="timestamp">${formattedDate}</div>
+                    </div>
+                    ${resultsSent ? '<span class="sent-badge">✓ Results Sent</span>' : ''}
+                </div>
+                
+                <div class="scores-grid">
+                    <div class="score-box">
+                        <div class="score-label">Curl (∇×F)</div>
+                        <div class="score-value curl">${curl}</div>
+                        <div style="font-size: 0.875rem; margin-top: 0.5rem;">${curlCat}</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-label">Divergence (∇·F)</div>
+                        <div class="score-value div">${div}</div>
+                        <div style="font-size: 0.875rem; margin-top: 0.5rem;">${divCat}</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="score-label">Quadrant</div>
+                        <div style="font-size: 2.5rem; margin: 0.5rem 0;">${quadrant.emoji}</div>
+                        <div class="quadrant-badge ${quadrantClass}">${quadrant.name}</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1rem; padding: 1rem; background: rgba(6, 182, 212, 0.05); border-radius: 0.5rem;">
+                    <strong>Recommendation:</strong> ${quadrant.rec}
+                </div>
+                
+                <div class="actions">
+                    ${!resultsSent ? `
+                        <button class="btn-primary" onclick="sendResults(${originalIndex})">
+                            📧 Send Results to Student
+                        </button>
+                    ` : `
+                        <button class="btn-secondary" onclick="resendResults(${originalIndex})">
+                            🔄 Resend Results
+                        </button>
+                    `}
+                    <button class="btn-secondary" onclick="viewDetails(${originalIndex})">
+                        👁️ View Responses
+                    </button>
+                    <button class="btn-danger" onclick="deleteSubmission(${originalIndex})">
+                        🗑️ Delete
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        function sendResults(index) {
+            const submissions = JSON.parse(localStorage.getItem('scout502_submissions') || '[]');
+            const submission = submissions[index];
+            
+            // Mark as sent
+            submission.resultsSent = true;
+            submission.sentAt = new Date().toISOString();
+            
+            // Save back
+            localStorage.setItem('scout502_submissions', JSON.stringify(submissions));
+            
+            // In production, this would trigger an email via backend
+            alert(`✅ Results sent for ${submission.id}!\n\nIn production, this will:\n1. Trigger email to student\n2. Include full PDF report\n3. Send via SendGrid\n\nFor now, results marked as sent.`);
+            
+            // Reload
+            loadSubmissions();
+        }
+        
+        function resendResults(index) {
+            const submissions = JSON.parse(localStorage.getItem('scout502_submissions') || '[]');
+            const submission = submissions[index];
+            
+            alert(`🔄 Resending results for ${submission.id}!\n\nEmail will be sent again with updated timestamp.`);
+        }
+        
+        function viewDetails(index) {
+            const submissions = JSON.parse(localStorage.getItem('scout502_submissions') || '[]');
+            const submission = submissions[index];
+            
+            let details = `SUBMISSION DETAILS\n\n`;
+            details += `ID: ${submission.id}\n`;
+            details += `Timestamp: ${new Date(submission.timestamp).toLocaleString()}\n\n`;
+            details += `SCORES:\n`;
+            details += `Curl (∇×F): ${submission.scores.curl}/100\n`;
+            details += `Divergence (∇·F): ${submission.scores.div}/100\n\n`;
+            details += `RESPONSES:\n`;
+            submission.responses.forEach((resp, i) => {
+                details += `Q${i+1}: ${typeof resp === 'number' ? 'Option ' + (resp + 1) : resp.substring(0, 50) + '...'}\n`;
+            });
+            
+            alert(details);
+        }
+        
+        function deleteSubmission(index) {
+            if (!confirm('Are you sure you want to delete this submission? This cannot be undone.')) {
+                return;
+            }
+            
+            const submissions = JSON.parse(localStorage.getItem('scout502_submissions') || '[]');
+            submissions.splice(index, 1);
+            localStorage.setItem('scout502_submissions', JSON.stringify(submissions));
+            
+            loadSubmissions();
+        }
+        
+        // Load on page load
+        loadSubmissions();
+        
+        // Refresh every 30 seconds
+        setInterval(loadSubmissions, 30000);
+    </script>
+</body>
+</html>
